@@ -1,2 +1,0 @@
-# Send www to the bare domain so there's one canonical URL.
-https://www.tjtravelbee.com/* https://tjtravelbee.com/:splat 301!
