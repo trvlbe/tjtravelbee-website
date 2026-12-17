@@ -26,6 +26,7 @@
   try {
     var s = localStorage.getItem("tj-theme");
     if (s && s !== "concrete") document.documentElement.setAttribute("data-theme", s);
+    if (localStorage.getItem("tj-images") === "off") document.documentElement.setAttribute("data-images", "off");
   } catch (e) {}
 })();
 </script>
@@ -308,6 +309,9 @@
 
 <!-- ======== SKINS ======== -->
 <div class="skinner" id="themeSwitcher">
+  <button class="skin-btn img-btn mono" id="imgToggle" aria-pressed="true" aria-label="Toggle background images" title="Background images on / off">
+    <span class="img-ico" aria-hidden="true"></span><span id="imgLabel">IMAGES</span>
+  </button>
   <button class="skin-btn mono" id="themeToggle" aria-haspopup="true" aria-expanded="false" aria-label="Choose skin">
     <span class="skin-dot" aria-hidden="true"></span>SKIN
   </button>

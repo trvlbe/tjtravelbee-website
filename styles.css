@@ -452,7 +452,46 @@ input[type=range]::-moz-range-thumb{ width:11px; height:11px; border:none; backg
 .dock-up:hover { color:var(--accent); }
 
 /* ---------- skinner ---------- */
-.skinner { position:fixed; right:18px; bottom:18px; z-index:46; }
+.skinner { position:fixed; right:18px; bottom:18px; z-index:46; display:flex; gap:8px; align-items:flex-end; }
+
+/* ---------- background-image toggle ---------- */
+
+.img-btn { position:relative; }
+.img-ico {
+  width:12px; height:10px; flex-shrink:0; position:relative;
+  border:1px solid currentColor; background:transparent;
+}
+/* little "photo" marks inside the frame */
+.img-ico::before {
+  content:""; position:absolute; left:1px; right:1px; bottom:1px; height:4px;
+  background:currentColor; clip-path:polygon(0 100%,32% 28%,58% 100%,72% 55%,100% 100%);
+}
+.img-ico::after {
+  content:""; position:absolute; top:1px; right:1.5px; width:2.5px; height:2.5px;
+  border-radius:50%; background:currentColor;
+}
+/* struck through when off */
+:root[data-images="off"] .img-ico::before { opacity:.35; }
+:root[data-images="off"] .img-btn { color:var(--dim); }
+:root[data-images="off"] .img-btn .img-ico { opacity:.6; }
+:root[data-images="off"] .img-btn::after {
+  content:""; position:absolute; left:11px; top:50%; width:15px; height:1px;
+  background:var(--accent); transform:rotate(-45deg); pointer-events:none;
+}
+
+/* When images are off: hide the full-bleed panel photography only.
+   The single's cover art and the resume/portrait images are content,
+   not decoration, so they stay. */
+:root[data-images="off"] .panel-media img { display:none; }
+
+/* Without a photo behind it the veil would be a flat wash, so give each
+   panel a little depth of its own. */
+:root[data-images="off"] .media-veil {
+  background:
+    radial-gradient(ellipse 120% 90% at 72% 30%, color-mix(in srgb,var(--accent) 7%,transparent), transparent 62%),
+    linear-gradient(to bottom, color-mix(in srgb,var(--bg) 70%,#000) 0%, var(--bg) 70%);
+}
+:root[data-images="off"] .media-grid { opacity:1.35; }
 .skin-btn {
   display:flex; align-items:center; gap:8px; cursor:pointer;
   background:var(--panel); backdrop-filter:blur(14px);
@@ -480,7 +519,8 @@ input[type=range]::-moz-range-thumb{ width:11px; height:11px; border:none; backg
 .skin-opt i { width:16px; height:16px; flex-shrink:0; border:1px solid var(--line-hi); }
 
 @media (max-width:900px) {
-  .skinner { right:12px; bottom:12px; }
+  .skinner { right:12px; bottom:12px; gap:6px; }
+  .skin-btn { padding:9px 11px; font-size:.56rem; letter-spacing:.14em; }
   .dock { max-width:calc(100vw - 96px); left:12px; transform:none; }
   .dock.visible { bottom:12px; }
   .dock-title { max-width:130px; }

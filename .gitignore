@@ -1,0 +1,30 @@
+# ============================================================
+#  Anything listed here stays on your machine and never reaches
+#  GitHub — which means it never reaches the live site either.
+#
+#  NOTE: this only works when git does the pushing (deploy.bat
+#  or GitHub Desktop). GitHub's web drag-and-drop uploader
+#  ignores this file completely.
+# ============================================================
+
+# Local tools — useless and slightly odd if published
+editor.html
+edit-copy.bat
+start-local.bat
+deploy.bat
+
+# Working notes, for you not the public
+README.md
+DEPLOY.md
+
+# Safety copy written by the copy editor
+index.backup.html
+
+# Build leftovers
+*.zip
+_publish/
+
+# Windows / macOS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

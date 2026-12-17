@@ -1,9 +1,14 @@
-# Cloudflare Pages / Netlify headers file.
-# Images are content-addressed by filename, so cache them hard.
-# If you replace an image, change its filename or the old one may stick.
+# Cloudflare headers file.
+#
+# NOTE: these filenames are NOT content-hashed (01-atrium.webp stays
+# 01-atrium.webp when the picture changes), so "immutable" must not be
+# used here. It was, briefly, and it poisoned browsers that visited
+# while the assets folder was still missing: they cached the 404 for a
+# year. An hour of freshness plus background revalidation gives almost
+# all the speed with none of that risk.
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
 
 /*.css
   Cache-Control: public, max-age=3600

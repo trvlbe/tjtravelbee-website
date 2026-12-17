@@ -62,6 +62,37 @@
     });
   }
 
+  /* ---------- 0b. background images on/off ---------- */
+  // Hides the full-bleed panel photography. Cover art and portrait stay —
+  // those are content. Remembered per visitor alongside the skin choice.
+  var IMG_KEY = "tj-images";
+  var imgBtn = document.getElementById("imgToggle");
+  var imgLabel = document.getElementById("imgLabel");
+
+  function applyImages(on) {
+    if (on) root.removeAttribute("data-images");
+    else root.setAttribute("data-images", "off");
+    try { localStorage.setItem(IMG_KEY, on ? "on" : "off"); } catch (e) {}
+    if (imgBtn) imgBtn.setAttribute("aria-pressed", String(on));
+    if (imgLabel) imgLabel.textContent = on ? "IMAGES" : "NO IMAGES";
+    // Parallax writes transforms onto hidden images; recalc so nothing is
+    // left mid-animation when they come back. Guarded because this also
+    // runs at init, before the parallax list exists.
+    if (typeof medias !== "undefined" && typeof onScroll === "function") onScroll();
+  }
+
+  var imgsOn = true;
+  try { imgsOn = localStorage.getItem(IMG_KEY) !== "off"; } catch (e) {}
+  applyImages(imgsOn);
+
+  if (imgBtn) {
+    imgBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      imgsOn = !imgsOn;
+      applyImages(imgsOn);
+    });
+  }
+
   /* ---------- 1. chrome + drawer + active nav ---------- */
   var chrome = document.getElementById("chrome");
   var menuBtn = document.getElementById("menuBtn");
